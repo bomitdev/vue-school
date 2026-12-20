@@ -1,0 +1,11 @@
+{
+  "journey": "vue-school-teacher-journey",
+  "inputSHA256": "b7f52bf3fde4dc382688360c9d4d6ea8f39434b5256cea69be73f5f5428ea0ed",
+  "frameworkSHA256": {
+    "build.py": "f00e1efc73a763d3d688fdd3df564af15a154bbcf99d8f5e177111b0372fc9a8",
+    "journey.js": "3f1df34d1d890e7463d408af9001cd6f48bd7549be872f24638a5d53e85a29b8",
+    "journey.css": "5c4df6abc8844a2ec87f1d819c5c35a6f5a3eb05e4c6b0cc82039e111fdf3859",
+    "mona-sans.woff2": "62e40f6e14e5bbb97132b4513a4d97319ab6aaa46996cf46c7a9f357edadb662"
+  },
+  "screenshots": 18
+}

@@ -1,0 +1,194 @@
+{
+  "id": "vue-school-teacher-journey",
+  "title": "ระบบผู้ช่วยครูประถมศึกษา (Elementary Teacher Portal)",
+  "subtitle": "Light & Dark captures · สมัครสมาชิก & เข้าสู่ระบบ · เช็คชื่อ · ตัดเกรด ปพ.5 · ประเมินคุณลักษณะ",
+  "platform": "desktop-web",
+  "nodeAliases": {
+    "start": "login",
+    "gradebook": "grades",
+    "approval": "teachers"
+  },
+  "defaultProvenance": {
+    "sourceRevision": "vue-school-darkmode",
+    "device": "Chrome Headless 1280x820",
+    "runtime": "Chromium Headless",
+    "locale": "th",
+    "captureDate": "2026-12-18T10:22:00+07:00",
+    "fixture": false
+  },
+  "screens": {
+    "login": {
+      "title": "1. หน้าเข้าสู่ระบบ (/login)",
+      "variants": {
+        "light": { "src": "assets/01-login-light.png" },
+        "dark": { "src": "assets/01-login-dark.png" }
+      }
+    },
+    "register": {
+      "title": "สมัครบัญชีครูใหม่ (/login)",
+      "variants": {
+        "light": { "src": "assets/02-register-light.png" },
+        "dark": { "src": "assets/02-register-dark.png" }
+      }
+    },
+    "login_error": {
+      "title": "เข้าสู่ระบบไม่สำเร็จ 401 (/login)",
+      "variants": {
+        "light": { "src": "assets/03-login-error-light.png" },
+        "dark": { "src": "assets/03-login-error-dark.png" }
+      }
+    },
+    "dashboard": {
+      "title": "2. ภาพรวมห้องเรียนวันนี้ (/)",
+      "variants": {
+        "light": { "src": "assets/04-dashboard-light.png" },
+        "dark": { "src": "assets/04-dashboard-dark.png" }
+      }
+    },
+    "attendance": {
+      "title": "3. เช็คชื่อรายวัน (/attendance)",
+      "variants": {
+        "light": { "src": "assets/05-attendance-light.png" },
+        "dark": { "src": "assets/05-attendance-dark.png" }
+      }
+    },
+    "grades": {
+      "title": "4. คะแนนเก็บ & ตัดเกรด 0–4 (/grades)",
+      "variants": {
+        "light": { "src": "assets/06-grades-light.png" },
+        "dark": { "src": "assets/06-grades-dark.png" }
+      }
+    },
+    "evaluations": {
+      "title": "5. คุณลักษณะ & พัฒนาการ (/evaluations)",
+      "variants": {
+        "light": { "src": "assets/07-evaluations-light.png" },
+        "dark": { "src": "assets/07-evaluations-dark.png" }
+      }
+    },
+    "students": {
+      "title": "ห้องเรียน & นักเรียน (/students)",
+      "variants": {
+        "light": { "src": "assets/08-students-light.png" },
+        "dark": { "src": "assets/08-students-dark.png" }
+      }
+    },
+    "teachers": {
+      "title": "คณะครู & ลิงก์แชร์ Wi-Fi (/teachers)",
+      "variants": {
+        "light": { "src": "assets/09-teachers-light.png" },
+        "dark": { "src": "assets/09-teachers-dark.png" }
+      }
+    }
+  },
+  "nodes": [
+    {
+      "id": "login",
+      "kind": "screen",
+      "screen": "login",
+      "title": "1. หน้าเข้าสู่ระบบ",
+      "state": "กรอกชื่อผู้ใช้ & รหัสผ่าน หรือเลือกบัญชีตัวอย่าง",
+      "nextLabel": "เข้าสู่ระบบ"
+    },
+    {
+      "id": "dashboard",
+      "kind": "screen",
+      "screen": "dashboard",
+      "title": "2. ภาพรวมวันนี้",
+      "state": "สรุปเช็คชื่อรายห้อง • แจ้งเตือนเวลาเรียน <80%",
+      "nextLabel": "เช็คชื่อวันนี้"
+    },
+    {
+      "id": "attendance",
+      "kind": "screen",
+      "screen": "attendance",
+      "title": "3. เช็คชื่อรายวัน",
+      "state": "One-Tap มา/สาย/ลา/ขาด • สถิติ %",
+      "nextLabel": "กรอกคะแนน"
+    },
+    {
+      "id": "grades",
+      "kind": "screen",
+      "screen": "grades",
+      "title": "4. คะแนนเก็บ & ตัดเกรด 0–4",
+      "state": "คำนวณเกรด 8 ระดับเรียลไทม์ • Export Excel",
+      "nextLabel": "ประเมินคุณลักษณะ"
+    },
+    {
+      "id": "evaluations",
+      "kind": "screen",
+      "screen": "evaluations",
+      "title": "5. คุณลักษณะ & พัฒนาการ",
+      "state": "ประเมินคุณลักษณะอันพึงประสงค์"
+    }
+  ],
+  "branches": [
+    {
+      "id": "register_flow",
+      "from": "login",
+      "title": "สมัครบัญชีครูใหม่",
+      "action": "แท็บสมัครสมาชิก",
+      "nodes": [
+        {
+          "id": "register",
+          "kind": "screen",
+          "screen": "register",
+          "title": "กรอกข้อมูลสมัครสมาชิก",
+          "state": "ส่งคำขอสมัครรออนุมัติจาก Admin",
+          "nextLabel": "ส่งคำขอ"
+        },
+        {
+          "id": "pending_gate",
+          "kind": "text",
+          "title": "สถานะรออนุมัติ (HTTP 403)",
+          "state": "ยังเข้าใช้งานไม่ได้จนกว่า Admin กดอนุมัติ"
+        }
+      ]
+    },
+    {
+      "id": "login_error_flow",
+      "from": "login",
+      "title": "เข้าสู่ระบบไม่สำเร็จ",
+      "action": "รหัสผ่านผิด (401)",
+      "nodes": [
+        {
+          "id": "login_error",
+          "kind": "screen",
+          "screen": "login_error",
+          "title": "แจ้งเตือนรหัสผ่านไม่ถูกต้อง",
+          "state": "คงค่า Username เดิมให้ลองใหม่"
+        }
+      ]
+    },
+    {
+      "id": "students_flow",
+      "from": "dashboard",
+      "title": "จัดการห้องเรียน & นักเรียน",
+      "action": "เมนูห้องเรียน",
+      "nodes": [
+        {
+          "id": "students",
+          "kind": "screen",
+          "screen": "students",
+          "title": "รายชื่อนักเรียน & ห้องเรียน",
+          "state": "เพิ่ม/แก้ไขรายชื่อนักเรียนรายห้อง"
+        }
+      ]
+    },
+    {
+      "id": "teachers_flow",
+      "from": "dashboard",
+      "title": "คณะครู & แชร์ระบบ",
+      "action": "เมนูคณะครู",
+      "nodes": [
+        {
+          "id": "teachers",
+          "kind": "screen",
+          "screen": "teachers",
+          "title": "รายชื่อคณะครู & ลิงก์ Wi-Fi",
+          "state": "คัดลอกลิงก์ LAN & อนุมัติครูใหม่ (Admin)"
+        }
+      ]
+    }
+  ]
+}
